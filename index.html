@@ -5,243 +5,130 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تقرير منصات التعليم الإلكتروني وآلية عملها</title>
 
-    <!-- خط Cairo من Google Fonts (مع خطوط بديلة تعمل دون إنترنت) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-
     <style>
-        /* =========================================================
-           1) المتغيرات: لوحة الألوان (الوضع الفاتح والداكن)
-           ========================================================= */
-        :root {
-            --bg: #f2f6fa;            /* خلفية الصفحة */
-            --card: #ffffff;          /* خلفية البطاقات */
-            --text: #1f2d3d;          /* لون الفقرات */
-            --heading: #12507b;       /* لون العناوين */
-            --primary: #1769aa;       /* اللون الرئيسي للأزرار */
-            --primary-hover: #0f4f82;
-            --accent: #14946b;        /* اللون الثانوي (أخضر) */
-            --border: #d6e2ee;
-            --soft: #eaf3fb;          /* خلفية ناعمة للجدول والرسالة */
-            --shadow: 0 6px 20px rgba(18, 80, 123, .10);
-            --radius: 14px;
-        }
-
-        :root[data-theme="dark"] {
-            --bg: #0e1a28;
-            --card: #162536;
-            --text: #e4ecf4;
-            --heading: #7cc0ff;
-            --primary: #3b8fd9;
-            --primary-hover: #5aa5eb;
-            --accent: #3ecf9f;
-            --border: #28405a;
-            --soft: #1d3248;
-            --shadow: 0 6px 20px rgba(0, 0, 0, .35);
-        }
-
-        /* =========================================================
-           2) التنسيق العام: الخطوط والمسافات
-           ========================================================= */
-        * { box-sizing: border-box; }
-
+        /* تنسيق عام للصفحة */
         body {
             margin: 0;
-            padding: 0 0 40px;
-            font-family: "Cairo", Tahoma, "Segoe UI", Arial, sans-serif;
-            font-size: 17px;
-            line-height: 1.9;          /* تباعد الأسطر */
-            color: var(--text);
-            background: var(--bg);
-            text-align: justify;       /* محاذاة النص */
-            transition: background .3s ease, color .3s ease;
+            padding-bottom: 30px;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #222222;
+            background-color: #f0f4f8;
+            text-align: justify;
         }
 
         .container {
-            width: 100%;
             max-width: 900px;
             margin: 0 auto;
-            padding: 0 16px;
+            padding: 0 15px;
         }
 
-        h1, h2, h3 { color: var(--heading); line-height: 1.5; }
-
-        h1 { font-size: 1.6rem; margin: 0 0 18px; text-align: center; color: #fff; }
+        /* العناوين */
+        h1 {
+            font-size: 26px;
+            color: #ffffff;
+            text-align: center;
+        }
         h2 {
-            font-size: 1.45rem;
-            margin: 0 0 14px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid var(--accent);
-            display: inline-block;
+            font-size: 24px;
+            color: #1769aa;
+            border-bottom: 3px solid #14946b;
+            padding-bottom: 8px;
         }
-        h3 { font-size: 1.15rem; margin: 28px 0 10px; }
+        h3 {
+            font-size: 20px;
+            color: #1769aa;
+        }
 
-        p { margin: 0 0 14px; }
-        ul { margin: 0 0 14px; padding-right: 22px; padding-left: 0; }
-        li { margin-bottom: 8px; }
-        li::marker { color: var(--accent); }
-        strong { color: var(--heading); }
-
-        a { color: var(--primary); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-
-        /* =========================================================
-           3) رأس الصفحة (Header)
-           ========================================================= */
+        /* الهيدر */
         header {
-            background: linear-gradient(135deg, #12507b 0%, #14946b 100%);
-            color: #fff;
-            padding: 36px 0 30px;
-            border-radius: 0 0 28px 28px;
-            box-shadow: var(--shadow);
-            margin-bottom: 28px;
-        }
-
-        .student-info {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px 14px;
-            margin-bottom: 20px;
+            background-color: #1769aa;
+            padding: 25px 0;
+            margin-bottom: 25px;
+            text-align: center;
         }
         .student-info p {
-            margin: 0;
-            padding: 6px 16px;
-            background: rgba(255, 255, 255, .16);
-            border-radius: 999px;
-            font-size: .95rem;
+            margin: 5px;
+            color: #ffffff;
             text-align: center;
         }
-        .student-info strong { color: #fff; }
 
-        /* =========================================================
-           4) الأزرار
-           ========================================================= */
-        .toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
-
+        /* الأزرار */
         .btn {
-            font-family: inherit;
-            font-size: 1rem;
-            font-weight: 600;
-            padding: 10px 22px;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 16px;
+            padding: 10px 20px;
+            margin-bottom: 12px;
             border: none;
-            border-radius: 999px;
+            border-radius: 5px;
+            background-color: #1769aa;
+            color: #ffffff;
             cursor: pointer;
-            color: #fff;
-            background: var(--primary);
-            transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
         }
-        .btn:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
-        .btn:active { transform: translateY(0); }
-        .btn:focus-visible { outline: 3px solid #ffd54f; outline-offset: 2px; }
+        .btn:hover {
+            background-color: #0f4f82;
+        }
+        header .btn {
+            background-color: #ffffff;
+            color: #1769aa;
+            margin-bottom: 0;
+        }
 
-        /* أزرار الهيدر تكون بيضاء لتظهر فوق التدرج اللوني */
-        header .btn { background: #fff; color: #12507b; }
-        header .btn:hover { background: #eaf3fb; }
-
-        .btn-small { padding: 7px 18px; font-size: .9rem; margin-bottom: 12px; }
-
-        /* =========================================================
-           5) رسالة الترحيب
-           ========================================================= */
+        /* رسالة الترحيب (مخفية في البداية) */
         .welcome-box {
-            margin: 20px auto 0;
-            max-width: 640px;
-            padding: 14px 20px;
-            background: var(--soft);
-            color: var(--text);
-            border-right: 5px solid var(--accent);
-            border-radius: 10px;
+            display: none;
+            max-width: 600px;
+            margin: 15px auto 0;
+            padding: 12px;
+            background-color: #e3f0fa;
+            color: #222222;
+            border-radius: 5px;
             text-align: center;
-            font-weight: 600;
-            animation: fadeIn .5s ease;
-        }
-        .welcome-box[hidden] { display: none; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-8px); }
-            to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* =========================================================
-           6) الأقسام على شكل بطاقات
-           ========================================================= */
+        /* الأقسام */
         section {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 24px 22px;
-            margin-bottom: 24px;
-            transition: background .3s ease, border-color .3s ease;
+            background-color: #ffffff;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
         }
 
         /* الصورة */
-        .figure { margin: 22px 0; text-align: center; }
+        .figure {
+            text-align: center;
+        }
         .figure img {
-            width: 100%;
             max-width: 100%;
             height: auto;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
         }
 
-        /* =========================================================
-           7) الجدول
-           ========================================================= */
-        .table-wrap { overflow-x: auto; margin-top: 6px; }
-        .table-wrap[hidden] { display: none; }
-
+        /* الجدول */
+        #tableWrap {
+            overflow-x: auto;
+        }
         table {
             width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
+            border-collapse: collapse;
         }
         th {
-            background: var(--primary);
-            color: #fff;
-            padding: 12px;
-            font-size: 1.02rem;
+            background-color: #1769aa;
+            color: #ffffff;
+            padding: 10px;
         }
-        td { padding: 12px 14px; vertical-align: top; border-top: 1px solid var(--border); }
-        td:first-child { width: 28%; background: var(--soft); }
-        tbody tr:hover td:last-child { background: var(--soft); }
-        td ul { margin: 0; }
-        td li:last-child { margin-bottom: 0; }
-
-        /* =========================================================
-           8) التجاوب مع الهاتف
-           ========================================================= */
-        @media (max-width: 640px) {
-            body { font-size: 16px; }
-            h1 { font-size: 1.3rem; }
-            section { padding: 18px 14px; }
-
-            /* تحويل صفوف الجدول إلى بطاقات متتالية */
-            table, thead, tbody, tr, td, th { display: block; width: 100%; }
-            thead { display: none; }
-            tr { border-bottom: 1px solid var(--border); }
-            tr:last-child { border-bottom: none; }
-            td:first-child {
-                width: 100%;
-                background: var(--primary);
-                color: #fff;
-                border-top: none;
-            }
-            td:first-child strong { color: #fff; }
+        td {
+            padding: 10px;
+            border: 1px solid #cccccc;
+            vertical-align: top;
         }
-
-        @media (prefers-reduced-motion: reduce) {
-            * { animation: none !important; transition: none !important; }
+        td:first-child {
+            width: 28%;
+            background-color: #e3f0fa;
+        }
+        td ul {
+            margin: 0;
         }
     </style>
 </head>
@@ -256,14 +143,13 @@
                 <p><strong>الرقم الجامعي:</strong> 2501120</p>
             </div>
 
-            <!-- أزرار التفاعل -->
+            <!-- الأزرار -->
             <div class="toolbar">
-                <button id="welcomeBtn" class="btn" type="button" aria-controls="welcomeMsg" aria-expanded="false">رسالة ترحيب</button>
-                <button id="themeBtn" class="btn" type="button">تغيير لون الخلفية</button>
+                <button id="welcomeBtn" class="btn" type="button">رسالة ترحيب</button>
             </div>
 
             <!-- مكان ظهور رسالة الترحيب -->
-            <div id="welcomeMsg" class="welcome-box" role="status" aria-live="polite" hidden></div>
+            <div id="welcomeMsg" class="welcome-box"></div>
         </div>
     </header>
 
@@ -304,9 +190,9 @@
             <p>تُشكل المنصة التعليمية مثلث الربط الذكي الذي يجمع أضلاع العملية التعليمية الثلاثة في بيئة متناغمة:</p>
 
             <!-- زر إظهار / إخفاء الجدول -->
-            <button id="tableBtn" class="btn btn-small" type="button" aria-controls="tableWrap" aria-expanded="true">إخفاء الجدول</button>
+            <button id="tableBtn" class="btn" type="button">إخفاء الجدول</button>
 
-            <div id="tableWrap" class="table-wrap">
+            <div id="tableWrap">
                 <table>
                     <thead>
                         <tr>
@@ -368,75 +254,44 @@
         <section>
             <h2>المراجع</h2>
             <ul>
-                <li><a href="https://www.researchgate.net/publication/383410970_athr_anzmt_adart_altlm_alalktrwny_ly_tnmyt_alandmaj_alalktrwny_walmsdaqyt_alakadymyt_ldy_altalbat_almlmat_bklyt_altrbyt" target="_blank" rel="noopener"><strong>المرجع الأول (عربي):</strong> دراسة محكمة حول دور منصات التعليم الإلكتروني وأنظمة إدارة التعلم الحديثة، مجلة كلية التربية، جامعة عين شمس.</a></li>
-                <li><a href="https://journals.imist.ma/index.php/tafakor/ar/article/view/14053" target="_blank" rel="noopener"><strong>المرجع الثاني (عربي):</strong> بحث أكاديمي حول آليات وتقنيات التعليم الرقمي والأنظمة الذكية في إدارة المعرفة التعليمية.</a></li>
+                <li><a href="https://www.researchgate.net/publication/383410970_athr_anzmt_adart_altlm_alalktrwny_ly_tnmyt_alandmaj_alalktrwny_walmsdaqyt_alakadymyt_ldy_altalbat_almlmat_bklyt_altrbyt" target="_blank"><strong>المرجع الأول (عربي):</strong> دراسة محكمة حول دور منصات التعليم الإلكتروني وأنظمة إدارة التعلم الحديثة، مجلة كلية التربية، جامعة عين شمس.</a></li>
+                <li><a href="https://journals.imist.ma/index.php/tafakor/ar/article/view/14053" target="_blank"><strong>المرجع الثاني (عربي):</strong> بحث أكاديمي حول آليات وتقنيات التعليم الرقمي والأنظمة الذكية في إدارة المعرفة التعليمية.</a></li>
             </ul>
         </section>
     </main>
 
     <script>
-        /* =========================================================
-           1) زر رسالة الترحيب
-           ========================================================= */
+        // 1) زر رسالة الترحيب
         var welcomeBtn = document.getElementById("welcomeBtn");
         var welcomeMsg = document.getElementById("welcomeMsg");
 
-        function getGreeting() {
-            var hour = new Date().getHours();
-            return hour < 12 ? "صباح الخير" : "مساء الخير";
-        }
-
         welcomeBtn.addEventListener("click", function () {
-            var isHidden = welcomeMsg.hasAttribute("hidden");
-
-            if (isHidden) {
-                welcomeMsg.textContent = getGreeting() + "، وأهلاً بك في تقرير «منصات التعليم الإلكتروني». نتمنى لك قراءة ممتعة ومفيدة!";
-                welcomeMsg.removeAttribute("hidden");
-                welcomeBtn.textContent = "إخفاء الترحيب";
-            } else {
-                welcomeMsg.setAttribute("hidden", "");
+            if (welcomeMsg.style.display === "block") {
+                // لو الرسالة ظاهرة نخفيها
+                welcomeMsg.style.display = "none";
                 welcomeBtn.textContent = "رسالة ترحيب";
-            }
-            welcomeBtn.setAttribute("aria-expanded", String(isHidden));
-        });
-
-        /* =========================================================
-           2) زر تغيير لون الخلفية (فاتح / داكن)
-           ========================================================= */
-        var themeBtn = document.getElementById("themeBtn");
-        var root = document.documentElement;
-
-        try {
-            if (localStorage.getItem("theme") === "dark") {
-                root.setAttribute("data-theme", "dark");
-            }
-        } catch (e) { /* التخزين غير متاح: نتجاهل */ }
-
-        themeBtn.addEventListener("click", function () {
-            var goDark = root.getAttribute("data-theme") !== "dark";
-            if (goDark) {
-                root.setAttribute("data-theme", "dark");
             } else {
-                root.removeAttribute("data-theme");
+                // لو مخفية نظهرها (صباح أو مساء حسب الوقت)
+                var hour = new Date().getHours();
+                var greeting = hour < 12 ? "صباح الخير" : "مساء الخير";
+                welcomeMsg.textContent = greeting + "، وأهلاً بك في تقرير «منصات التعليم الإلكتروني». نتمنى لك قراءة ممتعة ومفيدة!";
+                welcomeMsg.style.display = "block";
+                welcomeBtn.textContent = "إخفاء الترحيب";
             }
-            try { localStorage.setItem("theme", goDark ? "dark" : "light"); } catch (e) {}
         });
 
-        /* =========================================================
-           3) زر إظهار / إخفاء الجدول
-           ========================================================= */
+        // 2) زر إظهار / إخفاء الجدول
         var tableBtn = document.getElementById("tableBtn");
         var tableWrap = document.getElementById("tableWrap");
 
         tableBtn.addEventListener("click", function () {
-            var willHide = !tableWrap.hasAttribute("hidden");
-            if (willHide) {
-                tableWrap.setAttribute("hidden", "");
+            if (tableWrap.style.display === "none") {
+                tableWrap.style.display = "block";
+                tableBtn.textContent = "إخفاء الجدول";
             } else {
-                tableWrap.removeAttribute("hidden");
+                tableWrap.style.display = "none";
+                tableBtn.textContent = "إظهار الجدول";
             }
-            tableBtn.textContent = willHide ? "إظهار الجدول" : "إخفاء الجدول";
-            tableBtn.setAttribute("aria-expanded", String(!willHide));
         });
     </script>
 
